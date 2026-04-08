@@ -1,0 +1,8 @@
+build/
+*.o
+*.app
+moc_*
+DataPlotter
+.DS_Store
+__pycache__/
+*.pyc

@@ -1,0 +1,83 @@
+@startuml DataPlotterApp
+
+skinparam classAttributeIconSize 0
+skinparam linetype ortho
+
+class MainWindow {
+    - tabWidget : QTabWidget*
+    - inputTab : InputTab*
+    - chartTab : ChartTab*
+    + MainWindow(parent : QWidget*)
+}
+
+class InputTab {
+    + {static} FIELD_COUNT : int = 6
+    - inputFields : QLineEdit*[6]
+    - plotButton : QPushButton*
+    - clearButton : QPushButton*
+    - setupUI() : void
+    - getValues() : QVector<std::optional<double>>
+    - clearFields() : void
+    - clampField(field : QLineEdit*) : void
+    --signals--
+    + plotRequested(values : QVector<std::optional<double>>)
+    + clearRequested()
+}
+
+class ChartTab {
+    - {static} FIELD_COUNT : int = 6
+    - chart : QChart*
+    - chartView : QChartView*
+    - lineSeries : QLineSeries*
+    - highlightSeries : QScatterSeries*
+    - prevButton : QPushButton*
+    - nextButton : QPushButton*
+    - valueDisplay : QLineEdit*
+    - indexLabel : QLabel*
+    - currentIndex : int
+    - dataPoints : QVector<std::optional<double>>
+    - setupUI() : void
+    - updateDisplay() : void
+    - updateNavigationState() : void
+    --slots--
+    + plotData(values : QVector<std::optional<double>>) : void
+    + clearChart() : void
+    - onPrevClicked() : void
+    - onNextClicked() : void
+}
+
+class RangeValidator {
+    + validate(input : QString&, pos : int&) : State
+}
+QDoubleValidator <|-- RangeValidator
+InputTab ..> RangeValidator : uses
+
+QWidget <|-- MainWindow
+QWidget <|-- InputTab
+QWidget <|-- ChartTab
+
+MainWindow *-- InputTab : contains
+MainWindow *-- ChartTab : contains
+
+InputTab ..> ChartTab : plotRequested\nclearRequested
+
+note right of InputTab
+  6 input fields accept
+  numeric values 0-50
+  (up to 2 decimal places).
+  Empty fields are skipped
+  when plotting (std::nullopt).
+  Emits signals on
+  Plot/Clear button clicks.
+end note
+
+note right of ChartTab
+  Displays a line chart of the
+  input values. Prev/Next buttons
+  iterate all 6 field positions,
+  showing "No data" for empty fields.
+  Red scatter marker highlights
+  the current data point.
+end note
+
+@enduml

@@ -1,0 +1,9 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(pip install:*)",
+      "Bash(pip3 install:*)",
+      "Bash(/Users/anniekuxa/Library/Python/3.9/bin/behave)"
+    ]
+  }
+}
