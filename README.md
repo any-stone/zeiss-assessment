@@ -13,10 +13,12 @@ Empty fields are treated as absent data (`std::nullopt`), not zero.
 
 Requires Qt6 with Charts module, CMake 3.16+, C++17 compiler.
 
+```bash 
 cd part1-data-plotter
 mkdir build && cd build
 cmake -DCMAKE_PREFIX_PATH=/path/to/qt6 .. && make
 ./DataPlotter
+```
 
 ### Architecture
 
@@ -34,7 +36,8 @@ Mock-based — no physical hardware required.
 
 Requires Python 3, behave, numpy.
 
+```bash
 pip install behave numpy
 cd part2-bdd-tests
 behave
-
+```
